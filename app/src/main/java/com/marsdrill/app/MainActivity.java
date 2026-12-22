@@ -33,10 +33,12 @@ public class MainActivity extends Activity {
 
             webView.setWebViewClient(new WebViewClient() {
                 @Override
+                @SuppressWarnings("deprecation")
                 public void onReceivedError(WebView view, int errorCode,
-                                            android.webkit.WebResourceRequest request) {
-                    Log.e(TAG, "WebView error " + errorCode + " for " + request.getUrl());
-                    super.onReceivedError(view, errorCode, request);
+                                            String description, String failingUrl) {
+                    Log.e(TAG, "WebView error " + errorCode + " (" + description
+                            + ") for " + failingUrl);
+                    super.onReceivedError(view, errorCode, description, failingUrl);
                 }
             });
             webView.setWebChromeClient(new WebChromeClient() {
